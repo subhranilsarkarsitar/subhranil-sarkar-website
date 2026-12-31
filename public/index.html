@@ -11,9 +11,31 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Libre Franklin, served from this site (no request to Google) -->
+    <link rel="preload" href="%PUBLIC_URL%/assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: 'Libre Franklin';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url('%PUBLIC_URL%/assets/fonts/libre-franklin-latin.woff2') format('woff2');
+      }
+    </style>
+    <!-- Start fetching the page's main image straight away, before the app's code runs:
+         the UPI QR on the Payment page, the home photo everywhere else (not on Events) -->
+    <script>
+      (function (p) {
+        var img = /^\/payments?\/?$/.test(p) ? '/assets/qr/upi-qr.webp'
+                : /^\/events\/?$/.test(p) ? null
+                : '/assets/images/web/home-800.webp';
+        if (!img) return;
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high');
+        l.href = '%PUBLIC_URL%' + img;
+        document.head.appendChild(l);
+      })(location.pathname);
+    </script>
     <!--
       Notice the use of %PUBLIC_URL% in the tags above.
       It will be replaced with the URL of the `public` folder during the build.

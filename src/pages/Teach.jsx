@@ -9,7 +9,11 @@ const Teach = () => {
         <div className="main-content page-content">
           <div className="image-container">
             <img
-              src={`${process.env.PUBLIC_URL}/assets/images/teaching2.png`}
+              src={`${process.env.PUBLIC_URL}/assets/images/web/teaching2-576.webp`}
+              width="576"
+              height="432"
+              loading="lazy"
+              decoding="async"
               alt="Sitar performance of Subhranil Sarkar and Ustad Shahid Parvez Khan"
               className="gharana-image"
             />

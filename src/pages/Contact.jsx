@@ -18,9 +18,14 @@ const Contact = () => {
       <div className="contact-top">
         <figure className="contact-photo">
           <img
-            src={`${process.env.PUBLIC_URL}/assets/images/contact.jpg`}
+            src={`${process.env.PUBLIC_URL}/assets/images/web/contact-800.webp`}
+            srcSet={`${process.env.PUBLIC_URL}/assets/images/web/contact-800.webp 800w, ${process.env.PUBLIC_URL}/assets/images/web/contact-1020.webp 1020w`}
+            sizes="(min-width: 851px) 380px, 320px"
+            width="800"
+            height="1016"
             alt="Subhranil Sarkar in a kurta and embroidered cap, standing against a wooden door"
             loading="lazy"
+            decoding="async"
           />
         </figure>
         <div className="contact-head">

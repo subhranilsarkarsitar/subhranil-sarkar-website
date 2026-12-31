@@ -9,7 +9,13 @@ const Baithaki = () => {
         <div className="main-content page-content">
           <div className="image-container">
             <img
-              src={`${process.env.PUBLIC_URL}/assets/images/bm-logo.png`}
+              src={`${process.env.PUBLIC_URL}/assets/images/web/bm-logo-600.webp`}
+              srcSet={`${process.env.PUBLIC_URL}/assets/images/web/bm-logo-600.webp 600w, ${process.env.PUBLIC_URL}/assets/images/web/bm-logo-1000.webp 1000w`}
+              sizes="(min-width: 1024px) 400px, 100vw"
+              width="600"
+              height="600"
+              loading="lazy"
+              decoding="async"
               alt="The Baithaki Movement by Subhranil Sarkar"
               className="gharana-image"
             />

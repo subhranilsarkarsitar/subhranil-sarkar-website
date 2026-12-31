@@ -7,7 +7,11 @@ const SitarAndUs = () => {
         <div className="main-content page-content">
           <div className="image-container">
             <img
-              src={`${process.env.PUBLIC_URL}/assets/images/sitar-min.jpg`}
+              src={`${process.env.PUBLIC_URL}/assets/images/web/sitar-min-594.webp`}
+              width="594"
+              height="445"
+              loading="lazy"
+              decoding="async"
               alt="Sitar performance of Subhranil Sarkar and Ustad Shahid Parvez Khan"
               className="gharana-image"
             />

@@ -2,3 +2,24 @@
   command = "yarn build" # the command you run to build this file
   functions = "built-lambda" # netlify-lambda builds to this folder AND Netlify reads functions from here
   publish = "build" # create-react-app builds to this folder, Netlify should serve all these files statically
+# ---------- Browser caching ----------
+# Build files have a content hash in their names (main.1c1d8b49.js), so a new
+# version always gets a new name: browsers may keep them for a year.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Photos: keep for a day, then quietly refresh in the background.
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# The UPI QR (/assets/qr/) is deliberately not listed: it is always re-checked,
+# so a replaced QR shows up straight away.

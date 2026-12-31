@@ -33,7 +33,13 @@ const About = () => {
           </div>
           <div className="image-container">
             <img
-              src={`${process.env.PUBLIC_URL}/assets/images/aboutme.jpg`}
+              src={`${process.env.PUBLIC_URL}/assets/images/web/aboutme-800.webp`}
+              srcSet={`${process.env.PUBLIC_URL}/assets/images/web/aboutme-800.webp 800w, ${process.env.PUBLIC_URL}/assets/images/web/aboutme-1200.webp 1200w`}
+              sizes="(min-width: 1024px) 400px, 100vw"
+              width="800"
+              height="534"
+              loading="lazy"
+              decoding="async"
               alt="Subhranil Sarkar with his sitar"
               className="aboutme-image"
             />

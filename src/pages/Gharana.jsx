@@ -9,7 +9,13 @@ const Gharana = () => {
             <div className="main-content page-content">
               <div className="image-container">
                 <img
-                  src={`${process.env.PUBLIC_URL}/assets/images/gharana.png`}
+                  src={`${process.env.PUBLIC_URL}/assets/images/web/gharana-800.webp`}
+                  srcSet={`${process.env.PUBLIC_URL}/assets/images/web/gharana-800.webp 800w, ${process.env.PUBLIC_URL}/assets/images/web/gharana-1200.webp 1200w`}
+                  sizes="(min-width: 1024px) 400px, 100vw"
+                  width="800"
+                  height="383"
+                  loading="lazy"
+                  decoding="async"
                   alt="Sitar performance of Subhranil Sarkar and Ustad Shahid Parvez Khan"
                   className="gharana-image"
                 />

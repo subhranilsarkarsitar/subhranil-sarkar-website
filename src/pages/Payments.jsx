@@ -102,10 +102,11 @@ const Payments = () => {
             <h2 className="pay-heading" id="upi-title">UPI</h2>
             <figure className="qr-frame">
               <img
-                src={`${process.env.PUBLIC_URL}/assets/images/upi-qr.png`}
-                alt="SBI Scan & Pay QR code for Sitar and Us, UPI ID sitarandus@sbi"
-                width="380"
-                height="668"
+                src={`${process.env.PUBLIC_URL}/assets/qr/upi-qr.webp`}
+                fetchpriority="high"
+                alt="UPI QR code for Sitar and Us, UPI ID sitarandus@sbi"
+                width="538"
+                height="520"
               />
             </figure>
             <div className="upi-id">

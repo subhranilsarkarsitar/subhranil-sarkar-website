@@ -12,6 +12,7 @@ const LINKS = [
   { to: "/sitar-and-us", id: "sitar-and-us", label: "Sangeet & Us" },
   { to: "/baithaki", id: "baithaki", label: "Baithaki Movement" },
   { to: "/contact", id: "contact", label: "Contact" },
+  { to: "/payment", id: "payment", label: "Payments", page: true },
 ];
 
 const Navbar = () => {
@@ -82,16 +83,19 @@ const Navbar = () => {
           </svg>
         </button>
         <nav className={`links${open ? " open" : ""}`} id="navlinks" aria-label="Main">
-          {LINKS.map(({ to, id, label }) => (
+          {LINKS.map(({ to, id, label, page }) => {
+            const current = page ? location.pathname.startsWith(to) : active === id;
+            return (
             <Link
               key={to}
               to={to}
-              className={active === id ? "active" : undefined}
-              aria-current={active === id ? "location" : undefined}
+              className={current ? "active" : undefined}
+              aria-current={current ? (page ? "page" : "location") : undefined}
             >
               {label}
             </Link>
-          ))}
+            );
+          })}
         </nav>
       </header>
       <div className="nav-spacer" aria-hidden="true" />

@@ -1,0 +1,238 @@
+/* Payments page (/payment): walnut tones of the Contact section, Hindolita type scale */
+.payment-page {
+  --walnut: #1f1612;
+  --walnut-deep: #17100d;
+  --line: rgba(255, 255, 255, .14);
+  --text: #fff;
+  --soft: #e6e1db;
+  --muted: #bdb4ab;
+  --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--walnut);
+  color: var(--text);
+}
+.payment-page .nav-spacer { height: 78px; }
+
+.payments {
+  flex: 1;
+  padding: clamp(56px, 9vh, 100px) clamp(22px, 6vw, 92px) clamp(80px, 12vh, 130px);
+  /* a soft lamp-light glow behind the heading */
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(214, 180, 143, .09), transparent 70%),
+    var(--walnut);
+}
+
+/* ---------- Heading ---------- */
+.pay-hero { text-align: center; max-width: 640px; margin: 0 auto clamp(56px, 8vh, 84px); }
+.pay-eyebrow {
+  font: 500 10px/1.4 var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 0 0 18px;
+}
+.pay-title {
+  font: 400 clamp(52px, 7vw, 96px)/1 var(--serif);
+  letter-spacing: -.05em;
+  margin: 0;
+}
+.pay-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px 0 24px;
+}
+.pay-rule::before, .pay-rule::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: rgba(255, 255, 255, .45);
+}
+.pay-rule span { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, .75); }
+.pay-intro {
+  font: italic clamp(19px, 2vw, 23px)/1.5 var(--serif);
+  color: var(--soft);
+  margin: 0;
+}
+
+/* ---------- Cards ---------- */
+.pay-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .14);
+}
+.pay-card { padding: clamp(32px, 4vw, 56px); }
+.pay-card + .pay-card { border-left: 1px solid var(--line); }
+
+.pay-step {
+  font: 500 10px/1.4 var(--sans);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.pay-heading {
+  font: 400 clamp(30px, 3vw, 40px)/1.1 var(--serif);
+  letter-spacing: -.03em;
+  margin: 0 0 30px;
+}
+
+.pay-label {
+  font: 400 11px/1.4 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pay-value {
+  font: 20px/1.3 var(--serif);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* UPI card */
+.pay-card--upi { text-align: center; }
+.qr-frame {
+  position: relative;
+  width: min(100%, 250px);
+  margin: 0 auto 36px;
+}
+.qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+}
+/* thin offset frame, as on the Contact photo */
+.qr-frame::after {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 14px;
+}
+.upi-id {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.upi-id .pay-value { font-size: 26px; }
+
+/* Bank card */
+.pay-list { margin: 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.pay-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.pay-row dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 32px;
+}
+
+/* Heading with the "Copy all details" button beside it */
+.bank-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin: 0 0 30px;
+}
+.bank-head .pay-heading { margin: 0; }
+.bank-head .copy-btn { padding: 11px 18px; font-size: 11px; }
+.bank-head .copy-btn svg { width: 15px; height: 15px; }
+
+.pay-address { font-size: 18px; line-height: 1.45; }
+
+/* Copy buttons */
+.copy-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  color: var(--soft);
+  font: 500 10px/1 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.copy-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); color: #fff; }
+.copy-btn.is-copied { border-color: rgba(214, 180, 143, .8); color: #e8cfae; }
+
+/* "Pay with a UPI app" only makes sense on a phone */
+.upi-link {
+  display: none;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #17100d;
+  background: #f4efe8;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 16px 24px;
+}
+@media (hover: none) and (pointer: coarse) {
+  .upi-link { display: inline-block; }
+}
+
+.payment-page :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Footer on this page */
+.payment-page .site-footer { background: var(--walnut-deep); }
+
+/* Gentle entrance */
+.pay-hero, .pay-grid { animation: pay-rise .9s ease both; }
+.pay-grid { animation-delay: .15s; }
+@keyframes pay-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .payment-page .nav-spacer { height: 66px; }
+  .pay-grid { grid-template-columns: 1fr; }
+  .pay-card + .pay-card { border-left: 0; border-top: 1px solid var(--line); }
+  .pay-card { padding: 40px 22px; }
+}
+@media (max-width: 480px) {
+  .pay-row { grid-template-columns: 1fr; gap: 6px; }
+  .pay-card--bank { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pay-hero, .pay-grid { animation: none; }
+  .copy-btn { transition: none; }
+}

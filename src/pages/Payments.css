@@ -192,20 +192,32 @@
 .copy-btn:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); color: #fff; }
 .copy-btn.is-copied { border-color: rgba(214, 180, 143, .8); color: #e8cfae; }
 
-/* "Pay with a UPI app" only makes sense on a phone */
-.upi-link {
-  display: none;
-  font: 500 11px/1 var(--sans);
-  letter-spacing: .16em;
+/* UPI app buttons: only on phones */
+.pay-apps { display: none; margin-top: 8px; }
+.pay-apps .pay-label { display: block; margin: 0 0 14px; }
+.pay-apps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pay-apps a {
+  display: block;
+  font: 500 11px/1.2 var(--sans);
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: #17100d;
   background: #f4efe8;
   text-decoration: none;
   border-radius: 999px;
-  padding: 16px 24px;
+  padding: 14px 10px;
+  text-align: center;
 }
+.pay-apps a:active { background: #fff; }
 @media (hover: none) and (pointer: coarse) {
-  .upi-link { display: inline-block; }
+  .pay-apps { display: block; }
 }
 
 .payment-page :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

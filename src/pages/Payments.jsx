@@ -26,6 +26,39 @@ const BANK = [
   },
 ];
 
+// UPI apps offered on phones (WhatsApp deliberately left out).
+// Android opens the named app directly (or its Play Store page if it isn't installed);
+// iPhone only supports apps with a known link scheme.
+const UPI_QUERY = UPI_LINK.slice("upi://pay?".length);
+const PAY_APPS = [
+  { name: "PhonePe", android: "com.phonepe.app", ios: "phonepe://pay?" },
+  { name: "Google Pay", android: "com.google.android.apps.nbu.paisa.user", ios: "gpay://upi/pay?" },
+  { name: "Paytm", android: "net.one97.paytm", ios: "paytmmp://pay?" },
+  { name: "BHIM", android: "in.org.npci.upiapp" },
+  { name: "YONO SBI", android: "com.sbi.lotusintouch" },
+  { name: "BHIM SBI Pay", android: "com.sbi.upi" },
+  { name: "Amazon Pay", android: "in.amazon.mShop.android.shopping" },
+  { name: "CRED", android: "com.dreamplug.androidapp", ios: "cred://upi/pay?" },
+];
+
+const PayApps = () => {
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  const apps = PAY_APPS.filter((a) => (isIOS ? a.ios : a.android));
+  const href = (a) =>
+    isIOS ? a.ios + UPI_QUERY : `intent://pay?${UPI_QUERY}#Intent;scheme=upi;package=${a.android};end`;
+  return (
+    <div className="pay-apps">
+      <p className="pay-label">Pay with</p>
+      <ul>
+        {apps.map((a) => (
+          <li key={a.name}><a href={href(a)}>{a.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 // All bank details as plain text, one per line, for pasting into a banking app
 const asText = (value) =>
   Array.isArray(value)
@@ -101,7 +134,7 @@ const Payments = () => {
               <span className="pay-value">{UPI_ID}</span>
               <CopyButton text={UPI_ID} label="UPI ID" />
             </div>
-            <a className="upi-link" href={UPI_LINK}>Pay with a UPI app</a>
+            <PayApps />
           </section>
 
           <section className="pay-card pay-card--bank" aria-labelledby="bank-title">

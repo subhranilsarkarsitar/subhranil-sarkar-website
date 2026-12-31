@@ -10,17 +10,6 @@ const UPI_ID = "sitarandus@sbi";
 const UPI_LINK =
   "upi://pay?pa=sitarandus@sbi&pn=SITAR%20AND%20US&mc=7407&tr=&tn=&am=&cu=INR&url=&mode=02&purpose=00&orgid=180102&sign=MEUCIH488gkqlIaaTKQdqn3toF9Xa6bkxG+QIJUaln8N/ed3AiEA0NpSaPPTmucAobUfLJrFehNm9UowbxsUuU62m69A+bQ=";
 
-const BANK = [
-  { label: "Account name", value: "Sitar and Us" },
-  { label: "Bank", value: "State Bank of India" },
-  { label: "Account no.", value: "44071252551" },
-  { label: "IFSC", value: "SBIN0003691" },
-  { label: "SWIFT / BIC", value: "SBININBBFXD*" },
-  {
-    label: "SBI branch address",
-    value: ["19, Chetla Central Road, Calcutta,", "West Bengal - 700027"],
-  },
-];
 
 // UPI apps offered on phones (WhatsApp deliberately left out).
 // Android opens the named app directly (or its Play Store page if it isn't installed);
@@ -55,12 +44,6 @@ const PayApps = () => {
   );
 };
 
-// All bank details as plain text, one per line, for pasting into a banking app
-const asText = (value) =>
-  Array.isArray(value)
-    ? value.map((line) => line.replace(/,\s*$/, "")).join(", ")
-    : value.replace(/\*$/, "");
-const BANK_TEXT = BANK.map(({ label, value }) => `${label}: ${asText(value)}`).join("\n");
 
 const CopyButton = ({ text, label, text_label = "Copy" }) => {
   const [copied, setCopied] = useState(false);
@@ -110,10 +93,10 @@ const Payments = () => {
           <p className="pay-eyebrow">Sitar and Us</p>
           <h1 className="pay-title" id="payments-title">Payment Information</h1>
           <div className="pay-rule" aria-hidden="true"><span /></div>
-          <p className="pay-intro">UPI and International Bank transfer details for Sitar and Us.</p>
+          <p className="pay-intro">UPI details for Sitar and Us.</p>
         </header>
 
-        <div className="pay-grid">
+        <div className="pay-grid pay-grid--single">
           <section className="pay-card pay-card--upi" aria-labelledby="upi-title">
             <p className="pay-step">Scan &amp; pay</p>
             <h2 className="pay-heading" id="upi-title">UPI</h2>
@@ -133,27 +116,6 @@ const Payments = () => {
             <PayApps />
           </section>
 
-          <section className="pay-card pay-card--bank" aria-labelledby="bank-title">
-            <p className="pay-step">Direct deposit</p>
-            <div className="bank-head">
-              <h2 className="pay-heading" id="bank-title">Bank transfer</h2>
-              <CopyButton text={BANK_TEXT} label="banking details" text_label="Copy banking details" />
-            </div>
-            <dl className="pay-list">
-              {BANK.map(({ label, value }) => (
-                <div className="pay-row" key={label}>
-                  <dt className="pay-label">{label}</dt>
-                  <dd>
-                    <span className={`pay-value${Array.isArray(value) ? " pay-address" : ""}`}>
-                      {Array.isArray(value)
-                        ? value.map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)
-                        : value}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
         </div>
       </main>
       <Footer />

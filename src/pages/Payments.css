@@ -97,6 +97,9 @@
   overflow-wrap: anywhere;
 }
 
+/* Only the UPI card now: one centred column */
+.pay-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+
 /* UPI card */
 .pay-card--upi { text-align: center; }
 .qr-frame {

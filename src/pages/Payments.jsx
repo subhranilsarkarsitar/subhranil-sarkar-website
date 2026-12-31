@@ -20,10 +20,6 @@ const BANK = [
     label: "SBI branch address",
     value: ["19, Chetla Central Road, Calcutta,", "West Bengal - 700027"],
   },
-  {
-    label: "Registered address",
-    value: ["Sitar and Us", "101A/1/D2, Rakhal Das Auddy Road,", "Chetla, Kolkata - 700027"],
-  },
 ];
 
 // UPI apps offered on phones (WhatsApp deliberately left out).
@@ -114,7 +110,7 @@ const Payments = () => {
           <p className="pay-eyebrow">Sitar and Us</p>
           <h1 className="pay-title" id="payments-title">Payment Information</h1>
           <div className="pay-rule" aria-hidden="true"><span /></div>
-          <p className="pay-intro">International Bank transfer and UPI details for Sitar and Us.</p>
+          <p className="pay-intro">UPI and International Bank transfer details for Sitar and Us.</p>
         </header>
 
         <div className="pay-grid">

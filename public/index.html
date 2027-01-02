@@ -22,12 +22,10 @@
         src: url('%PUBLIC_URL%/assets/fonts/libre-franklin-latin.woff2') format('woff2');
       }
     </style>
-    <!-- Start fetching the page's main image straight away, before the app's code runs:
-         the UPI QR on the Payment page, the home photo everywhere else (not on Events) -->
+    <!-- Start fetching the home photo straight away, before the app's code runs (not on Events) -->
     <script>
       (function (p) {
-        var img = /^\/payments?\/?$/.test(p) ? '/assets/qr/upi-qr.webp'
-                : /^\/events\/?$/.test(p) ? null
+        var img = /^\/events\/?$/.test(p) ? null
                 : '/assets/images/web/home-800.webp';
         if (!img) return;
         var l = document.createElement('link');

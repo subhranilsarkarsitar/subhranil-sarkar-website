@@ -12,7 +12,7 @@ const LINKS = [
   { to: "/sitar-and-us", id: "sitar-and-us", label: "Sangeet & Us" },
   { to: "/baithaki", id: "baithaki", label: "Baithaki Movement" },
   { to: "/contact", id: "contact", label: "Contact" },
-  { to: "/payment", id: "payment", label: "Payments", page: true },
+  // { to: "/payment", id: "payment", label: "Payments", page: true }, // hidden for now
 ];
 
 const Navbar = () => {

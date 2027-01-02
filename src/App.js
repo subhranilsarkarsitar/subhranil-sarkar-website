@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes as Switch, Route } from 'react-router-d
 
 import OnePage from "./pages/OnePage";
 import Events from "./pages/Events";
-import Payments from "./pages/Payments";
+// Payment page is switched off for now; to bring it back, restore this import and the two routes below.
+// import Payments from "./pages/Payments";
 
 import "./App.css"
 import "./typography.css"
@@ -14,8 +15,8 @@ const App = () => {
     <Router>
       <Switch>
         <Route path="/events" element={<Events />} />
-        <Route path="/payment" element={<Payments />} />
-        <Route path="/payments" element={<Payments />} />
+        {/* <Route path="/payment" element={<Payments />} /> */}
+        {/* <Route path="/payments" element={<Payments />} /> */}
         {/* Every other address is the one long page; OnePage scrolls to the matching section */}
         <Route path="*" element={<OnePage />} />
       </Switch>
